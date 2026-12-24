@@ -6,10 +6,14 @@ public class HitboxAtaque : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D otro)
     {
-        if (otro.CompareTag("Enemigo"))
+        if (!otro.CompareTag("Enemigo")) return;
+        var jefe = otro.GetComponentInParent<JefeNivel>();
+        if (jefe != null)
         {
-            Enemigo enemigo = otro.GetComponent<Enemigo>();
-            enemigo.RecibirDanio(danio, transform.position);
+            jefe.RecibirDanio(danio, transform.position);
+            return;
         }
+        var enemigo = otro.GetComponentInParent<Enemigo>();
+        if (enemigo != null) enemigo.RecibirDanio(danio, transform.position);
     }
 }

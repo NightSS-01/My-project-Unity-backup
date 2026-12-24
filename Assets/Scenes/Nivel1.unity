@@ -1992,6 +1992,52 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &460395408
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 460395410}
+  - component: {fileID: 460395409}
+  m_Layer: 0
+  m_Name: Audio de zona
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &460395409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 460395408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6fdff839aa70a241bf243802d64e917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioJuego
+  perfil: {fileID: 11400000, guid: 7eb46dcbef8e2a14ea1ddb36997a94f1, type: 2}
+  entrada: 1.2
+--- !u!4 &460395410
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 460395408}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &482330604
 GameObject:
   m_ObjectHideFlags: 0
@@ -2227,6 +2273,8 @@ GameObject:
   - component: {fileID: 497670966}
   - component: {fileID: 497670967}
   - component: {fileID: 497670968}
+  - component: {fileID: 497670969}
+  - component: {fileID: 497670970}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -2399,6 +2447,7 @@ MonoBehaviour:
   puedoSaltar: 0
   puntoAtaque: {fileID: 1724683258}
   duracionAtaque: 0.5
+  vidaMaxima: 3
   vida: 3
   fuerzaRepulsion: 6
   impulsoVertical: 0.6
@@ -2453,6 +2502,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4485ebd7af110294cbbeb069dc1e1f3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthHUD
+--- !u!114 &497670969
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497670960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 109fac4ad9997e143b320ac9f6a27658, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinimapaJugador
+--- !u!114 &497670970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497670960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bd0875e43a43ce43863a36fd03fc1e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LimiteCaida
+  alturaMinima: -8
 --- !u!1 &499782340
 GameObject:
   m_ObjectHideFlags: 0
@@ -23602,3 +23676,4 @@ SceneRoots:
   - {fileID: 801888075}
   - {fileID: 47111846}
   - {fileID: 1397143676}
+  - {fileID: 460395410}

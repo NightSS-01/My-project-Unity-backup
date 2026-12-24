@@ -4610,6 +4610,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1952382885}
   m_CullTransparentMesh: 1
+--- !u!1 &1977296881
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1977296883}
+  - component: {fileID: 1977296882}
+  m_Layer: 0
+  m_Name: Audio de zona
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1977296882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1977296881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6fdff839aa70a241bf243802d64e917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioJuego
+  perfil: {fileID: 11400000, guid: d997e685a3d400e49849652e03f94699, type: 2}
+  entrada: 1.2
+--- !u!4 &1977296883
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1977296881}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1983116800
 GameObject:
   m_ObjectHideFlags: 0
@@ -5250,3 +5296,4 @@ SceneRoots:
   - {fileID: 1282173377}
   - {fileID: 1240064888}
   - {fileID: 1397143676}
+  - {fileID: 1977296883}

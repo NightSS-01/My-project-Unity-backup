@@ -1,18 +1,20 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
+[RequireComponent(typeof(PlayerController))]
 public class LimiteCaida : MonoBehaviour
 {
     [SerializeField] private float alturaMinima = -8f;
+    private PlayerController jugador;
+
+    private void Awake()
+    {
+        jugador = GetComponent<PlayerController>();
+    }
 
     private void Update()
     {
-        if (transform.position.y < alturaMinima)
-            {
-            var jugador = GetComponent<PlayerController>();
-            if (jugador != null && jugador.vida <= 0) return;
-            if (jugador != null) VidaPartida.Guardar(jugador.vida);
-            SceneManager.LoadScene(gameObject.scene.name);
-        }
+        if (transform.position.y >= alturaMinima) return;
+        jugador.MorirPorCaida();
+        enabled = false;
     }
 }

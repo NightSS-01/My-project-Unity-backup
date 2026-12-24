@@ -65,6 +65,15 @@ public class PlayerController : MonoBehaviour
             }
         }
         anim.SetFloat("Speed", Mathf.Abs(direccionMovimiento));
+        if (Mathf.Abs(direccionMovimiento) > .1f && puedoSaltar && !repelido)
+        {
+            if (Time.time >= siguientePaso)
+            {
+                AudioJuego.Efecto(SonidoJuego.Paso);
+                siguientePaso = Time.time + .34f;
+            }
+        }
+        else siguientePaso = 0;
     }
 
     private void Movimiento()
@@ -83,6 +92,7 @@ public class PlayerController : MonoBehaviour
             if (saltarAction.WasPressedThisFrame())
             {
                 rb.AddForce(new Vector2(0, velocidadSalto));
+                AudioJuego.Efecto(SonidoJuego.Salto);
             }
         }
 
@@ -135,6 +145,7 @@ public class PlayerController : MonoBehaviour
     private Color colorOriginal;
     private bool invulnerable = false;
     private bool repelido = false;
+    private float siguientePaso;
 
     private void Atacar()
     {
@@ -153,6 +164,7 @@ public class PlayerController : MonoBehaviour
         if (atacarAction.WasPressedThisFrame())
         {
             atacando = true;
+            AudioJuego.Efecto(SonidoJuego.Ataque);
             tiempoAtaque = duracionAtaque;
             if (crouch != null && crouch.Agachado)
             {
@@ -176,6 +188,7 @@ public class PlayerController : MonoBehaviour
         if (invulnerable) return;
 
         vida = Mathf.Max(0, vida - Mathf.Max(0, danio));
+        if (vida > 0) AudioJuego.Efecto(SonidoJuego.Danio);
 
         Vector2 direccion = ((Vector2)transform.position - origenGolpe).normalized;
         direccion = new Vector2(direccion.x, impulsoVertical);
@@ -221,8 +234,18 @@ public class PlayerController : MonoBehaviour
 
     public string escenaDerrota = "GameOver";
 
+    public void MorirPorCaida()
+    {
+        if (vida <= 0) return;
+        vida = 0;
+        rb.linearVelocity = Vector2.zero;
+        rb.simulated = false;
+        Morir();
+    }
+
     private void Morir()
     {
+        AudioJuego.EfectoTransicion(SonidoJuego.Muerte);
         invulnerable = true;
         sprite.color = colorOriginal;
         Invoke("CargarDerrota", 1f);
@@ -255,6 +278,7 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (vida <= 0) return;
         enSuelo();
         if (crouch != null) crouch.Actualizar(puedoSaltar && !repelido, atacando);
         Movimiento();

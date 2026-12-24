@@ -20,6 +20,7 @@ public class NavegacionPantallas : MonoBehaviour
     public void MostrarInstrucciones()
     {
         if (instrucciones == null) return;
+        AudioJuego.Efecto(SonidoJuego.Interfaz);
         instrucciones.SetActive(true);
         if (EventSystem.current != null && botonCerrar != null)
             EventSystem.current.SetSelectedGameObject(botonCerrar.gameObject);
@@ -28,6 +29,7 @@ public class NavegacionPantallas : MonoBehaviour
     public void CerrarInstrucciones()
     {
         if (instrucciones == null) return;
+        AudioJuego.Efecto(SonidoJuego.Interfaz);
         instrucciones.SetActive(false);
         if (EventSystem.current != null && botonInstrucciones != null)
             EventSystem.current.SetSelectedGameObject(botonInstrucciones.gameObject);
@@ -35,6 +37,7 @@ public class NavegacionPantallas : MonoBehaviour
 
     public void Reintentar()
     {
+        AudioJuego.EfectoTransicion(SonidoJuego.Interfaz);
         Time.timeScale = 1f;
         VidaPartida.Reiniciar();
         SceneManager.LoadScene("Nivel1", LoadSceneMode.Single);
@@ -42,6 +45,7 @@ public class NavegacionPantallas : MonoBehaviour
 
     public void VolverAlMenu()
     {
+        AudioJuego.EfectoTransicion(SonidoJuego.Interfaz);
         Time.timeScale = 1f;
         VidaPartida.Reiniciar();
         SceneManager.LoadScene("Menu", LoadSceneMode.Single);

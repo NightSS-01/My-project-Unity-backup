@@ -17,6 +17,7 @@ public class InterruptorNivel : MonoBehaviour
     {
         if (activado || !otro.CompareTag("Player")) return;
         activado = true;
+        AudioJuego.Efecto(SonidoJuego.Interruptor, transform.position);
         if (indicador != null) indicador.color = colorActivado;
         if (compuerta != null) compuerta.Abrir();
     }

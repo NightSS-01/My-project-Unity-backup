@@ -9,6 +9,9 @@ public class VictoriaPantalla : MonoBehaviour
     {
         if (otro.CompareTag("Player"))
         {
+            var jugador = otro.GetComponentInParent<PlayerController>();
+            if (jugador == null || jugador.vida <= 0) return;
+            AudioJuego.EfectoTransicion(SonidoJuego.Salida);
             SceneManager.LoadScene(siguienteEscena);
         }
     }

@@ -36,6 +36,7 @@ public class TrampaProyectil : MonoBehaviour
         if (restante > 0f) return;
         restante += ciclo;
         if (proyectil == null) return;
+        AudioJuego.Efecto(SonidoJuego.Trampa, transform.position);
         Vector2 direccion = transform.right;
         Vector3 origen = transform.position + (Vector3)(direccion * distanciaSalida);
         var instancia = Instantiate(proyectil, origen, transform.rotation);

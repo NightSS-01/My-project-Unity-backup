@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24e2ef8e61b1cca408678df1f418f365, type: 3}
+  m_Name: Menu
+  m_EditorClassIdentifier: Assembly-CSharp::PerfilAudioZona
+  nombreZona: "Men\xFA principal"
+  musica: {fileID: 0}
+  ambiente: {fileID: 0}
+  volumenMusica: 0.3
+  volumenAmbiente: 0.18
+  volumenEfectos: 0.6
+  salto: {fileID: 0}
+  ataque: {fileID: 0}
+  agacharse: {fileID: 0}
+  danio: {fileID: 0}
+  muerte: {fileID: 0}
+  interruptor: {fileID: 0}
+  compuerta: {fileID: 0}
+  trampa: {fileID: 0}
+  salida: {fileID: 0}
+  paso: {fileID: 0}
+  interfaz: {fileID: 0}

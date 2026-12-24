@@ -7,6 +7,7 @@ public class MenuPrincipal : MonoBehaviour
 
     public void Jugar()
     {
+        AudioJuego.EfectoTransicion(SonidoJuego.Interfaz);
         VidaPartida.Reiniciar();
         SceneManager.LoadScene(primerNivel);
     }

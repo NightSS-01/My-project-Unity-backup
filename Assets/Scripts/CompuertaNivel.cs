@@ -15,6 +15,7 @@ public class CompuertaNivel : MonoBehaviour
     {
         if (Abierta) return;
         Abierta = true;
+        AudioJuego.Efecto(SonidoJuego.Compuerta, transform.position);
         if (bloqueo != null) bloqueo.enabled = false;
         if (visual != null) visual.SetActive(false);
     }

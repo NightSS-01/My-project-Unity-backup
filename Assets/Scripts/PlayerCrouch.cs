@@ -38,6 +38,7 @@ public class PlayerCrouch : MonoBehaviour
     private void CambiarPostura(bool agachado)
     {
         Agachado = agachado;
+        if (agachado) AudioJuego.Efecto(SonidoJuego.Agacharse);
         if (agachado)
         {
             float altura = Mathf.Max(tamanoDePie.x, tamanoDePie.y * alturaAgachado);
