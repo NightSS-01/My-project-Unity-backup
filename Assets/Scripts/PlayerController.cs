@@ -18,14 +18,19 @@ public class PlayerController : MonoBehaviour
     public float velocidadSalto = 600.0f;
     public bool puedoSaltar;
     private Animator anim;
+    private PlayerCrouch crouch;
     // variables ataque
     public GameObject puntoAtaque;
+    private Vector3 posicionAtaqueOriginal;
 
 
     private void Awake()
     {
+        vida = VidaPartida.Consumir(vidaMaxima);
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+        crouch = GetComponent<PlayerCrouch>();
+        if (puntoAtaque != null) posicionAtaqueOriginal = puntoAtaque.transform.localPosition;
         sprite = GetComponentInChildren<SpriteRenderer>(); 
         colorOriginal = sprite.color;
         moverAction = InputSystem.actions.FindAction("Move");
@@ -64,10 +69,16 @@ public class PlayerController : MonoBehaviour
 
     private void Movimiento()
     {
-        direccionMovimiento = moverAction.ReadValue<Vector2>().x;
+        if (crouch != null && crouch.Agachado && !atacando)
+        {
+            float horizontal = moverAction.ReadValue<Vector2>().x;
+            if ((horizontal > 0.1f && !mirandoDerecha) || (horizontal < -0.1f && mirandoDerecha))
+                Voltear();
+        }
+        direccionMovimiento = crouch != null && crouch.Agachado ? 0f : moverAction.ReadValue<Vector2>().x;
         Caminar();
 
-        if (puedoSaltar)
+        if (puedoSaltar && (crouch == null || !crouch.Agachado))
         {
             if (saltarAction.WasPressedThisFrame())
             {
@@ -112,6 +123,7 @@ public class PlayerController : MonoBehaviour
     private float tiempoAtaque;
 
     [Header("Vida")]
+    [Min(1)] public int vidaMaxima = 3;
     public int vida = 3;
     public float fuerzaRepulsion = 6f;
     public float impulsoVertical = 0.6f;
@@ -133,6 +145,7 @@ public class PlayerController : MonoBehaviour
             if (tiempoAtaque <= 0f)
             {
                 atacando = false;
+                anim.SetBool("CrouchAttacking", false);
             }
             return;
         }
@@ -141,7 +154,12 @@ public class PlayerController : MonoBehaviour
         {
             atacando = true;
             tiempoAtaque = duracionAtaque;
-            anim.SetTrigger("atacar");
+            if (crouch != null && crouch.Agachado)
+            {
+                anim.SetBool("CrouchAttacking", true);
+                anim.SetTrigger("atacarAgachado");
+            }
+            else anim.SetTrigger("atacar");
         }
     }
 
@@ -157,7 +175,7 @@ public class PlayerController : MonoBehaviour
     {
         if (invulnerable) return;
 
-        vida = vida - danio;
+        vida = Mathf.Max(0, vida - Mathf.Max(0, danio));
 
         Vector2 direccion = ((Vector2)transform.position - origenGolpe).normalized;
         direccion = new Vector2(direccion.x, impulsoVertical);
@@ -217,12 +235,15 @@ public class PlayerController : MonoBehaviour
 
     public void ActivarHitbox()
     {
+        if (crouch != null && crouch.Agachado)
+            puntoAtaque.transform.localPosition = posicionAtaqueOriginal + new Vector3(0.045f, -0.12f, 0f);
         puntoAtaque.SetActive(true);
     }
 
     public void DesactivarHitbox()
     {
         puntoAtaque.SetActive(false);
+        puntoAtaque.transform.localPosition = posicionAtaqueOriginal;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -235,6 +256,7 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         enSuelo();
+        if (crouch != null) crouch.Actualizar(puedoSaltar && !repelido, atacando);
         Movimiento();
         Atacar();
     }

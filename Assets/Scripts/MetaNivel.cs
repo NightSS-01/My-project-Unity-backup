@@ -9,6 +9,9 @@ public class MetaNivel : MonoBehaviour
     {
         if (otro.CompareTag("Player"))
         {
+            var jugador = otro.GetComponentInParent<PlayerController>();
+            if (jugador == null || jugador.vida <= 0) return;
+            VidaPartida.Guardar(jugador.vida);
             SceneManager.LoadScene(siguienteEscena);
         }
     }

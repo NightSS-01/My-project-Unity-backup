@@ -7,6 +7,7 @@ public class MenuPrincipal : MonoBehaviour
 
     public void Jugar()
     {
+        VidaPartida.Reiniciar();
         SceneManager.LoadScene(primerNivel);
     }
 
