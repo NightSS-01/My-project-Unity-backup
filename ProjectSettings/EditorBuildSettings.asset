@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Menu.unity
+    guid: 3102eb12d7e0de04ba93bdf5b5bba3a1
+  - enabled: 1
+    path: Assets/Scenes/Nivel1.unity
+    guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/Nivel2.unity
+    guid: 74d7d187d76211e47a2d9b161ef34882
+  - enabled: 1
+    path: Assets/Scenes/GameOver.unity
+    guid: 56c8cd583c402df4a853306bb079ec0a
+  - enabled: 1
+    path: Assets/Scenes/Victoria.unity
+    guid: 701acf3529b7b794baf50cf4405f43d8
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
